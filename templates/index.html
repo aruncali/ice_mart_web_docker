@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IceMart – Ice Cream Suppliers & Products</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<header class="top">
+  <div class="logo">Ice<span>Mart</span></div>
+  <input id="q" type="search" placeholder="Search ice cream, flavour, kulfi...">
+  <nav><a>Sell</a><a>Help</a><a>Messages</a></nav>
+</header>
+<main>
+  <div class="crumbs">Home &gt; Milk &amp; Dairy &gt; Ice Cream</div>
+  <div class="titlebar">
+    <h1>Ice Cream <small id="count"></small></h1>
+    <div class="tools">
+      <select id="sort">
+        <option value="relevance">Relevance</option><option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option><option value="new">Newest</option>
+      </select>
+      <button id="gridBtn" class="active">Grid</button><button id="listBtn">List</button>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <section id="grid" class="grid"></section>
+  <p id="empty" hidden>No products match your filters.</p>
+</main>
+
+<div class="modal" id="modal" hidden><form id="form">
+  <h3>Contact Supplier</h3><p id="mProduct"></p>
+  <input name="name" placeholder="Your name" required>
+  <input name="phone" placeholder="Mobile number" required>
+  <textarea name="message" placeholder="Quantity / requirement (optional)"></textarea>
+  <p id="mMsg"></p>
+  <div class="row"><button type="button" id="cancel" class="ghost">Cancel</button><button class="btn">Send Enquiry</button></div>
+</form></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
