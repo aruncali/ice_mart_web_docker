@@ -7,8 +7,8 @@ app = Flask(__name__)
 def db():
     return pymysql.connect(
         host=os.getenv("DB_HOST", "localhost"), port=int(os.getenv("DB_PORT", 3306)),
-        user=os.getenv("DB_USER", "root"), password=os.getenv("DB_PASSWORD", ""),
-        database=os.getenv("DB_NAME", "icemart"),
+        user=os.getenv("DB_USER", "root"), password=os.getenv("DB_PASSWORD", "1234aaaa"),
+        database=os.getenv("DB_NAME", "supplier_db"),
         cursorclass=pymysql.cursors.DictCursor, autocommit=True)
 
 SORTS = {"relevance": "p.id", "low": "p.price ASC", "high": "p.price DESC", "new": "p.created_at DESC"}
