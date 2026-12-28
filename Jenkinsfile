@@ -1,5 +1,12 @@
+
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'icemart-jenkins-agent:latest'
+            args '-v /var/run/docker.sock:/var/run/docker.sock'
+            reuseNode true
+        }
+    }
 
     environment {
         DOCKER_IMAGE = "arunubuntu/icemart-web"
@@ -17,7 +24,8 @@ pipeline {
         stage('Validate Application') {
             steps {
                 sh '''
-                    python3 -m py_compile app.py
+                    python --version
+                    python -m py_compile app.py
                     echo "Python validation successful"
                 '''
             }
@@ -26,8 +34,14 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh '''
-                    docker build -t ${DOCKER_IMAGE}:${BUILD_NUMBER} .
-                    docker tag ${DOCKER_IMAGE}:${BUILD_NUMBER} ${DOCKER_IMAGE}:latest
+                    docker version
+
+                    docker build \
+                    -t ${DOCKER_IMAGE}:${BUILD_NUMBER} .
+
+                    docker tag \
+                    ${DOCKER_IMAGE}:${BUILD_NUMBER} \
+                    ${DOCKER_IMAGE}:latest
                 '''
             }
         }
@@ -59,6 +73,7 @@ pipeline {
         success {
             echo 'IceMart CI pipeline completed successfully!'
         }
+
         failure {
             echo 'IceMart CI pipeline failed. Check Jenkins console output.'
         }
