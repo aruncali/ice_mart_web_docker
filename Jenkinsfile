@@ -7,7 +7,6 @@ agent {
         reuseNode true
     }
 }
-
     environment {
         DOCKER_IMAGE = 'arunubuntu/icemart-web'
     }
