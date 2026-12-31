@@ -3,7 +3,8 @@ pipeline {
 agent {
     docker {
         image 'icemart-jenkins-agent:latest'
-        args '-v /var/run/docker.sock:/var/run/docker.sock --group-add=107'
+        args '-v /var/run/docker.sock:/var/run/docker.sock --group-add=999'
+        reuseNode true
     }
 }
 
